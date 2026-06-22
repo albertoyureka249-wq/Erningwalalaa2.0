@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna News Portal - Sabse Tez</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Style */
+        header {
+            background-color: #c0392b;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #962d22;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Navigation Menu */
+        nav {
+            background-color: #2c3e50;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #c0392b;
+        }
+
+        /* Breaking News Ticker (JS se chalega) */
+        .ticker-wrap {
+            background-color: #f1c40f;
+            color: #000;
+            padding: 10px;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0 15px;
+        }
+
+        /* Main News Column */
+        main {
+            flex: 2;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-right: 20px;
+            min-width: 300px;
+        }
+
+        .main-article img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .main-article h2 {
+            margin: 15px 0;
+            color: #2c3e50;
+            font-size: 1.8rem;
+        }
+
+        /* Sidebar Column */
+        aside {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            min-width: 250px;
+        }
+
+        aside h3 {
+            border-bottom: 3px solid #c0392b;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .sidebar-news {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sidebar-news a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .sidebar-news a:hover {
+            color: #c0392b;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: #c0392b;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #2c3e50;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Like Button Style */
+        .like-section {
+            margin-top: 15px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .like-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📰 APNA NEWS PORTAL</h1>
+        <p>Sabse Tez, Sabse Sachi Khabrein</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Rajneeti</a>
+        <a href="#">Khel</a>
+        <a href="#">Tech</a>
+        <a href="#">Manoranjan</a>
+    </nav>
+
+    <div class="ticker-wrap">
+        <div class="ticker" id="breakingTicker">
+            🚨 BREAKING NEWS: Bharat ne banaya naya record! | Weather Update: Agle 24 ghante me bhari baarish ki chetavni! | Sensex me aayi badi uchhal...
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <main>
+            <article class="main-article">
+                <span style="background:red; color:white; padding:3px 8px; font-weight:bold; border-radius:3px;">MUKHYA SAMACHAR</span>
+                <h2>Bharat Ne Banaya Naya Vishwa Record, Pure Desh Me Jashn Ka Mahaul!</h2>
+                <p style="color: #7f8c8d; font-size: 0.9rem;">Tareekh: 22 June, 2026 | Reporter: Amit Sharma</p>
+                
+                <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80" alt="News Image">
+                
+                <p style="margin-top:15px;">Yeh desh ke liye ek aitihasik pal hai. Aaj pure desh me jashn ka mahaul hai aur log sadko par utar kar khushi mana rahe hain. Pradhanmantri ne bhi poori team ko badhai di hai.</p>
+                <a href="#" class="btn">Poori Khabar Padhein</a>
+                
+                <div class="like-section">
+                    <button class="like-btn" onclick="likeNews()">👍 Like</button>
+                    <span id="likeCount">0</span> Logon ko yeh khabar pasand aayi.
+                </div>
+            </article>
+        </main>
+
+        <aside>
+            <h3>🔥 Trending Khabrein</h3>
+            
+            <div class="sidebar-news">
+                <a href="#">🏏 Cricket: Kal hone wale maha-muqable ke liye teamein taiyar.</a>
+            </div>
+            
+            <div class="sidebar-news">
+                <a href="#">📱 Tech: Naya 200MP camera phone hua launch, keemat bohot kam.</a>
+            </div>
+
+            <div class="sidebar-news">
+                <a href="#">🎬 Bollywood: Agli badi film ka poster hua release, fans excited.</a>
+            </div>
+
+            <button onclick="showAlert()" style="width: 100%; background: #27ae60; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 4px; font-weight: bold; margin-top: 15px;">
+                🔔 Latest Alerts Chalu Karein
+            </button>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Apna News Portal. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; color: #bdc3c7; margin-top: 5px;">Design & Developed with ❤️ by You</p>
+    </footer>
+
+    <script>
+        // 1. Like Counter Function
+        let count = 0;
+        function likeNews() {
+            count++;
+            document.getElementById("likeCount").innerText = count;
+        }
+
+        // 2. Alert Notification Function
+        function showAlert() {
+            alert("Shukriya! Ab aapko sabse pehle notifications milenge.");
+        }
+    </script>
+
+</body>
+</html>
